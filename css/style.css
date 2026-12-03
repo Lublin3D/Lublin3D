@@ -1,14 +1,13 @@
 :root {
     --bg: #000000;
-    --card: rgba(0, 0, 0, 0.72);
-    --subcard: rgba(12, 12, 14, 0.85);
-    --border: rgba(255, 255, 255, 0.14);
-    --border-h: rgba(255, 255, 255, 0.32);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-h: rgba(255, 255, 255, 0.28);
     --muted: #9A9A9A;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     background: var(--bg);
     color: #fff;
     line-height: 1.5;
@@ -26,17 +25,21 @@ svg.stat-icon, svg.nav-icon {
 #particles {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
+}
+header, main, footer {
+    position: relative;
+    z-index: 1;
 }
 header {
     position: sticky;
     top: 0;
     z-index: 100;
     width: 100%;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 nav {
@@ -70,7 +73,7 @@ nav {
 .nav-pill {
     display: flex;
     gap: 6px;
-    background: rgba(18, 18, 20, 0.85);
+    background: rgba(18, 18, 20, 0.65);
     border: 1px solid var(--border);
     padding: 5px;
     border-radius: 999px;
@@ -124,11 +127,12 @@ h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 
     gap: 24px;
 }
 .card {
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     display: flex;
     flex-direction: column;
     transition: 0.25s;
@@ -137,7 +141,7 @@ h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 
 .viewer {
     width: 100%;
     height: 320px;
-    background: radial-gradient(circle at center, #26272e 0%, #000000 100%);
+    background: radial-gradient(circle at center, rgba(38, 39, 46, 0.75) 0%, rgba(0, 0, 0, 0.85) 100%);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     margin-bottom: 20px;
@@ -179,6 +183,7 @@ model-viewer {
 .section-header .nav-icon {
     width: 22px;
     height: 22px;
+    color: #FFFFFF;
     stroke: #FFFFFF;
     stroke-width: 1.7;
 }
@@ -193,7 +198,7 @@ model-viewer {
     overflow: hidden;
     border: 1px solid var(--border);
     min-height: 430px;
-    background: #000000;
+    background: transparent;
 }
 .map-box iframe {
     width: 100%;
@@ -202,20 +207,21 @@ model-viewer {
     display: block;
 }
 .city-card {
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(255, 255, 255, 0.015);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 32px;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 .city-card h2 {
     font-size: 1.55rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 16px;
-    color: #ffffff;
+    color: #FFFFFF;
 }
 .city-card p {
     font-size: 0.94rem;
@@ -229,8 +235,8 @@ model-viewer {
     gap: 14px;
 }
 .stat-box {
-    background: rgba(0, 0, 0, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 14px;
     padding: 18px 20px;
     display: flex;
@@ -240,19 +246,21 @@ model-viewer {
 .stat-box .stat-icon {
     width: 20px;
     height: 20px;
+    color: #9A9A9A;
     stroke: #9A9A9A;
     stroke-width: 1.7;
     margin-bottom: 14px;
 }
 .stat-value {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #FFFFFF;
     margin-bottom: 3px;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.4px;
 }
 .stat-label {
     font-size: 0.8rem;
+    font-weight: 400;
     color: #9A9A9A;
 }
 .photos-grid {
@@ -265,7 +273,7 @@ model-viewer {
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: #000000;
+    background: transparent;
 }
 .photo-item img {
     width: 100%;
@@ -281,7 +289,7 @@ footer {
     border-top: 1px solid var(--border);
     padding: 28px 24px;
     width: 100%;
-    background: #000000;
+    background: rgba(0, 0, 0, 0.5);
 }
 .footer-inner {
     max-width: 1140px;
